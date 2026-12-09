@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://b26g4tcf17lpa" path="res://scripts/application.gd" id="1_1frhs"]
 [ext_resource type="Texture2D" uid="uid://cs6wjxxchp14i" path="res://assets/top_bar.png" id="1_r2gvc"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kgtat"]
+size = Vector2(40, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1frhs"]
+size = Vector2(16, 8)
+
 [node name="Application" type="Node2D" unique_id=1380544899]
 script = ExtResource("1_1frhs")
 
@@ -15,7 +21,23 @@ patch_margin_top = 3
 patch_margin_right = 19
 patch_margin_bottom = 3
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1054004611]
+[node name="Area2D" type="Area2D" parent="TopBar" unique_id=1246371886]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopBar/Area2D" unique_id=1191055529]
+position = Vector2(20, 4)
+shape = SubResource("RectangleShape2D_kgtat")
+
+[node name="Area2D2" type="Area2D" parent="TopBar" unique_id=1729864071]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopBar/Area2D2" unique_id=192950654]
+position = Vector2(48, 4)
+shape = SubResource("RectangleShape2D_1frhs")
+debug_color = Color(0.95441467, 0.2162646, 3.85046e-07, 0.41960785)
+
+[node name="Content" type="ColorRect" parent="." unique_id=1054004611]
 offset_top = 8.0
 offset_right = 56.0
 offset_bottom = 48.0
+
+[connection signal="input_event" from="TopBar/Area2D" to="." method="_top_bar_input"]
+[connection signal="input_event" from="TopBar/Area2D2" to="." method="_close_button_input"]
