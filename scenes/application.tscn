@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dyfuixxr7wjsv"]
+
+[ext_resource type="Script" uid="uid://b26g4tcf17lpa" path="res://scripts/application.gd" id="1_1frhs"]
+[ext_resource type="Texture2D" uid="uid://cs6wjxxchp14i" path="res://assets/top_bar.png" id="1_r2gvc"]
+
+[node name="Application" type="Node2D" unique_id=1380544899]
+script = ExtResource("1_1frhs")
+
+[node name="TopBar" type="NinePatchRect" parent="." unique_id=901345633]
+offset_right = 56.0
+offset_bottom = 8.0
+texture = ExtResource("1_r2gvc")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 19
+patch_margin_bottom = 3
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1054004611]
+offset_top = 8.0
+offset_right = 56.0
+offset_bottom = 48.0
