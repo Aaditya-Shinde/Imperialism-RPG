@@ -4,6 +4,13 @@ extends BoxContainer
 @onready var font = preload("res://assets/PixelifySans-VariableFont_wght.ttf")
 
 func _ready() -> void:
+	refresh_jobs()
+	Globals.jobs_updated.connect(refresh_jobs)
+	
+func refresh_jobs():
+	for child in jobs.get_children():
+		child.queue_free()
+	
 	for job in Globals.jobs:
 		var job_node: Control = Control.new()
 		var vbox = VBoxContainer.new()
@@ -24,6 +31,12 @@ func _ready() -> void:
 		
 		var apply_button = Button.new()
 		apply_button.text = "Apply"
+		apply_button.pressed.connect(func():
+			job_node.queue_free()
+			Globals.remove_job(job)
+			await get_tree().create_timer(2.5).timeout
+			Globals.add_email(Email.create_email("Job Interview From " + job.company + "!", job.company, false))
+		)
 		
 		grid.add_child(title)
 		grid.add_child(company)
