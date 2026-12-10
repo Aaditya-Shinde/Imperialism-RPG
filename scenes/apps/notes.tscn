@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dq4eq7i1bkhay"]
+
+[ext_resource type="FontFile" uid="uid://c7kukgnwq3nvl" path="res://assets/PixelifySans-VariableFont_wght.ttf" id="1_itbjf"]
+
+[node name="Node2D" type="BoxContainer" unique_id=210647337]
+offset_right = 450.0
+offset_bottom = 300.0
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=141268233]
+texture_filter = 1
+custom_minimum_size = Vector2(450, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_readonly_color = Color(0, 0, 0, 1)
+theme_override_colors/background_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_itbjf")
+theme_override_font_sizes/font_size = 32
+text = "TODO:
+Get a job!!!
+Disprove goldbach conjecture."
