@@ -19,7 +19,7 @@ class_name Application
 		if is_node_ready():
 			_layout()
 
-@onready var content: Control = $Content
+@onready var content: ColorRect = $Content
 @onready var top_bar: Control = $TopBar
 @onready var top_bar_grab: CollisionShape2D = $TopBar/Area2D/CollisionShape2D
 @onready var close_button: CollisionShape2D = $TopBar/Area2D2/CollisionShape2D
@@ -61,12 +61,8 @@ func _ready() -> void:
 	window_size = _size_from_nodes()
 	_layout()
 
-#NOT DONE PLEASE DO
-# TODO: FINISH EVERYTHING FUCK
-
 func set_background(color: Color):
-	#content.c
-	pass
+	content.color = color
 
 func _size_from_nodes() -> Vector2:
 	# Factor in the scale so the initial window size is correct if content is pre-scaled

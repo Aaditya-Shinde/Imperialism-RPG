@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d4mpfckdgbuu5"]
 
+[ext_resource type="Script" uid="uid://7myw8s6a8nca" path="res://scripts/email_app.gd" id="1_4xnhl"]
 [ext_resource type="FontFile" uid="uid://c7kukgnwq3nvl" path="res://assets/PixelifySans-VariableFont_wght.ttf" id="1_nxdmt"]
 
 [node name="Control" type="BoxContainer" unique_id=60422304]
@@ -8,9 +9,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_4xnhl")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1966258135]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=156693744]
 layout_mode = 2
@@ -20,11 +23,14 @@ theme_override_fonts/font = ExtResource("1_nxdmt")
 theme_override_font_sizes/font_size = 64
 text = "E-MAIL"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1091889461]
+[node name="BoxContainer" type="BoxContainer" parent="VBoxContainer" unique_id=1087234665]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="Account" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1664508332]
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer" unique_id=1728229496]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="Emails" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1939073729]
+[node name="Emails" type="GridContainer" parent="VBoxContainer" unique_id=220617519]
 layout_mode = 2
+size_flags_horizontal = 3

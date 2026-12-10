@@ -16,10 +16,13 @@ func _on_notes_pressed() -> void:
 func _email_button_pressed() -> void:
 	var win: Application = preload("res://scenes/application.tscn").instantiate()
 	add_child(win)
-	win.content_scale = Vector2(0.01, 0.01)
+	win.content_scale = Vector2(0.1, 0.1)
+	win.set_background(Color(0.2, 0.2, 0.2))
 	win.add_content(preload("res://scenes/apps/email.tscn").instantiate())
 
 func _on_jobs_pressed() -> void:
 	var win = preload("res://scenes/application.tscn").instantiate()
 	add_child(win)
-	win.add_content(preload("res://scenes/apps/notes.tscn").instantiate())
+	win.content_scale = Vector2(0.1, 0.1)
+	win.set_background(Color(0.2, 0.2, 0.2))
+	win.add_content(preload("res://scenes/apps/jobs.tscn").instantiate())

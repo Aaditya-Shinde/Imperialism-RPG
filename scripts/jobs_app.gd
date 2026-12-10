@@ -1,0 +1,42 @@
+extends BoxContainer
+
+@onready var jobs = $VBoxContainer/Jobs
+@onready var font = preload("res://assets/PixelifySans-VariableFont_wght.ttf")
+
+func _ready() -> void:
+	for job in Globals.jobs:
+		var job_node: Control = Control.new()
+		var vbox = VBoxContainer.new()
+		var grid = HBoxContainer.new()
+		grid.add_theme_constant_override("separation", 100)
+		
+		vbox.add_child(grid)
+		
+		vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		
+		job_node.add_child(vbox)
+		
+		var title = Label.new()
+		title.text = job.title
+		
+		var company = Label.new()
+		company.text = job.company
+				
+		grid.add_child(title)
+		grid.add_child(company)
+		
+		var color_rect = ColorRect.new()
+		
+		color_rect.custom_minimum_size = Vector2(0, 10)
+		
+		vbox.add_child(color_rect)
+		
+		job_node.custom_minimum_size = Vector2(0, 100)
+		
+		jobs.add_child(job_node)
+		
+		title.add_theme_font_size_override("font_size", 64)
+		company.add_theme_font_size_override("font_size", 64)
+		
+		title.add_theme_font_override("font", font)
+		company.add_theme_font_override("font", font)
