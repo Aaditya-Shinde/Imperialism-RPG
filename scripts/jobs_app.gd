@@ -21,9 +21,13 @@ func _ready() -> void:
 		
 		var company = Label.new()
 		company.text = job.company
-				
+		
+		var apply_button = Button.new()
+		apply_button.text = "Apply"
+		
 		grid.add_child(title)
 		grid.add_child(company)
+		grid.add_child(apply_button)
 		
 		var color_rect = ColorRect.new()
 		
@@ -37,6 +41,7 @@ func _ready() -> void:
 		
 		title.add_theme_font_size_override("font_size", 64)
 		company.add_theme_font_size_override("font_size", 64)
+		apply_button.add_theme_font_size_override("font_size", 64)
 		
 		title.add_theme_font_override("font", font)
 		company.add_theme_font_override("font", font)
