@@ -2,6 +2,8 @@ extends Node
 
 var emails = []
 var jobs = []
+var current_interview_job: Job = null
+var hired_jobs: Array = []
 
 signal email_updated
 signal jobs_updated
@@ -111,15 +113,15 @@ func _ready() -> void:
 	job_loop.call_deferred()
 
 func add_email(email):
-	email_updated.emit()
 	emails.append(email)
-	
+	email_updated.emit()
+
 func remove_email(email):
 	emails.erase(email)
-	
+
 func add_job(job):
-	jobs_updated.emit()
 	jobs.append(job)
+	jobs_updated.emit()
 
 func remove_job(job):
 	jobs.erase(job)
@@ -127,12 +129,13 @@ func remove_job(job):
 func job_loop():
 	add_job(Job.create_job(job_titles.pick_random(), randi_range(50000, 100000), companies.pick_random()))
 	var timer = Timer.new()
-	
+	timer.one_shot = true
 	get_tree().root.add_child(timer)
-	
 	timer.start(500)
-	
-	timer.timeout.connect(job_loop)
+	timer.timeout.connect(func():
+		timer.queue_free()
+		job_loop()
+	)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

@@ -6,55 +6,50 @@ extends BoxContainer
 func _ready() -> void:
 	refresh_jobs()
 	Globals.jobs_updated.connect(refresh_jobs)
-	
+
 func refresh_jobs():
 	for child in jobs.get_children():
 		child.queue_free()
-	
+
 	for job in Globals.jobs:
 		var job_node: Control = Control.new()
 		var vbox = VBoxContainer.new()
 		var grid = HBoxContainer.new()
 		grid.add_theme_constant_override("separation", 100)
-		
+
 		vbox.add_child(grid)
-		
 		vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		
 		job_node.add_child(vbox)
-		
+
 		var title = Label.new()
 		title.text = job.title
-		
+
 		var company = Label.new()
 		company.text = job.company
-		
+
 		var apply_button = Button.new()
 		apply_button.text = "Apply"
 		apply_button.pressed.connect(func():
 			job_node.queue_free()
 			Globals.remove_job(job)
 			await get_tree().create_timer(2.5).timeout
-			Globals.add_email(Email.create_email("Job Interview From " + job.company + "!", job.company, false))
+			Globals.add_email(Email.create_email("Job Interview From " + job.company + "!", job.company, true, job))
 		)
-		
+
 		grid.add_child(title)
 		grid.add_child(company)
 		grid.add_child(apply_button)
-		
+
 		var color_rect = ColorRect.new()
-		
 		color_rect.custom_minimum_size = Vector2(0, 10)
-		
 		vbox.add_child(color_rect)
-		
+
 		job_node.custom_minimum_size = Vector2(0, 100)
-		
 		jobs.add_child(job_node)
-		
+
 		title.add_theme_font_size_override("font_size", 64)
 		company.add_theme_font_size_override("font_size", 64)
 		apply_button.add_theme_font_size_override("font_size", 64)
-		
+
 		title.add_theme_font_override("font", font)
 		company.add_theme_font_override("font", font)
