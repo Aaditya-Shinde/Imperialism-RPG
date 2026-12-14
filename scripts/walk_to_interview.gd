@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var font: Font = preload("res://assets/PixelifySans-VariableFont_wght.ttf")
+<<<<<<< Updated upstream
 
 @onready var world_canvas: Node2D = $WorldCanvas
 @onready var player: CharacterBody2D = $Player
@@ -13,6 +14,18 @@ extends Node2D
 @onready var upper_marker: Label = $UpperMarker
 @onready var lower_marker: Label = $LowerMarker
 =======
+=======
+@onready var woods_tex: Texture2D = preload("res://assets/free_pixel_16_woods.png")
+@onready var buildings_tex: Texture2D = preload("res://assets/buildings_tileset.png")
+
+@onready var ocean_layer: TileMapLayer = $OceanLayer
+@onready var ground_layer: TileMapLayer = $GroundLayer
+@onready var props_layer: TileMapLayer = $PropsLayer
+@onready var buildings_layer: TileMapLayer = $BuildingsLayer
+
+@onready var player: CharacterBody2D = $Player
+@onready var player_sprite: Node2D = $Player/Sprite
+>>>>>>> Stashed changes
 
 @onready var corp_door_area: Area2D = $CorpDoorArea
 @onready var suburb_door_area: Area2D = $SuburbDoorArea
@@ -21,6 +34,9 @@ extends Node2D
 @onready var corp_marker: Label = $CorpMarker
 @onready var suburb_marker: Label = $SuburbMarker
 @onready var mud_marker: Label = $MudMarker
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 @onready var hud_banner: PanelContainer = $HUD/TopBanner
@@ -29,6 +45,7 @@ extends Node2D
 @onready var toast_label: Label = $HUD/ToastLabel
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 const MOVE_SPEED: float = 210.0
 const HIGH_PAY_THRESHOLD: float = 75000.0
 
@@ -36,6 +53,20 @@ var current_job: Job
 var target_is_upper: bool = true
 =======
 const MOVE_SPEED: float = 220.0
+
+var current_job: Job
+var target_district: String = "corporate"
+>>>>>>> Stashed changes
+=======
+const TILE_SIZE: int = 16
+const MOVE_SPEED: float = 120.0
+
+# Island & Bridge tile rectangles (x_min..x_max, y_min..y_max inclusive)
+const CORP_ISLAND := Rect2i(2, -18, 19, 14)     # x: 2..20, y: -18..-5
+const SUBURB_ISLAND := Rect2i(-9, -2, 24, 9)    # x: -9..14, y: -2..6
+const RURAL_ISLAND := Rect2i(-20, 10, 19, 13)   # x: -20..-2, y: 10..22
+const STONE_BRIDGE := Rect2i(10, -4, 3, 2)      # x: 10..12, y: -4..-3
+const WOOD_BRIDGE := Rect2i(-9, 7, 3, 3)        # x: -9..-7, y: 7..9
 
 var current_job: Job
 var target_district: String = "corporate"
@@ -52,6 +83,7 @@ func _ready() -> void:
 	if Globals.current_interview_job != null:
 		current_job = Globals.current_interview_job
 	else:
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 		current_job = Job.create_job("Administrative Assistant", 82000.0, "Standard Corp")
 
@@ -88,6 +120,198 @@ func _style_hud() -> void:
 =======
 	panel_style.border_color = Color(0.20, 0.16, 0.12)
 >>>>>>> Stashed changes
+=======
+		current_job = Job.create_job("Software Engineer", 95000.0, "Nike")
+
+	target_district = Globals.get_job_district(current_job)
+
+	_build_tilesets_and_map()
+	_style_hud()
+	_setup_markers()
+
+	player_sprite.draw.connect(_draw_player)
+	corp_door_area.body_entered.connect(func(b): _on_door_entered(b, "corporate"))
+	suburb_door_area.body_entered.connect(func(b): _on_door_entered(b, "suburban"))
+	mud_door_area.body_entered.connect(func(b): _on_door_entered(b, "rural"))
+
+	player_sprite.queue_redraw()
+
+
+func _build_tilesets_and_map() -> void:
+	var ts := TileSet.new()
+	ts.tile_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	ts.add_physics_layer()
+	ts.set_physics_layer_collision_layer(0, 1)
+	ts.set_physics_layer_collision_mask(0, 1)
+
+	# Source 0: free_pixel_16_woods.png (22x12)
+	var woods_src := TileSetAtlasSource.new()
+	woods_src.texture = woods_tex
+	woods_src.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	ts.add_source(woods_src, 0)
+
+	for r in range(12):
+		for c in range(22):
+			woods_src.create_tile(Vector2i(c, r))
+
+	# Add solid 16x16 collision to water tile (13, 6) so player cannot walk on water
+	var water_td := woods_src.get_tile_data(Vector2i(13, 6), 0)
+	water_td.add_collision_polygon(0)
+	water_td.set_collision_polygon_points(0, 0, PackedVector2Array([
+		Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8)
+	]))
+
+	# Source 1: buildings_tileset.png (16x8)
+	var bld_src := TileSetAtlasSource.new()
+	bld_src.texture = buildings_tex
+	bld_src.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	ts.add_source(bld_src, 1)
+
+	for r in range(8):
+		for c in range(16):
+			bld_src.create_tile(Vector2i(c, r))
+
+	# Add solid collision to building roofs/upper walls
+	for c in range(0, 14):
+		for r in range(0, 3):
+			var btd := bld_src.get_tile_data(Vector2i(c, r), 0)
+			btd.add_collision_polygon(0)
+			btd.set_collision_polygon_points(0, 0, PackedVector2Array([
+				Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8)
+			]))
+
+	for layer in [ocean_layer, ground_layer, props_layer, buildings_layer]:
+		layer.tile_set = ts
+
+	# Paint Ocean Water (with collision) & Islands (grass + cliff/shore edges)
+	for y in range(-26, 30):
+		for x in range(-28, 28):
+			var pos := Vector2i(x, y)
+			var in_corp := CORP_ISLAND.has_point(pos)
+			var in_suburb := SUBURB_ISLAND.has_point(pos)
+			var in_rural := RURAL_ISLAND.has_point(pos)
+			var on_bridge := STONE_BRIDGE.has_point(pos) or WOOD_BRIDGE.has_point(pos)
+
+			if in_corp or in_suburb or in_rural:
+				var rect := CORP_ISLAND if in_corp else (SUBURB_ISLAND if in_suburb else RURAL_ISLAND)
+				var tile := _pick_island_tile(pos, rect)
+				ground_layer.set_cell(pos, 0, tile)
+			elif on_bridge:
+				ground_layer.set_cell(pos, 0, Vector2i(10, 6))
+			else:
+				ocean_layer.set_cell(pos, 0, Vector2i(13, 6))
+
+	# Paint Bridges
+	for y in range(STONE_BRIDGE.position.y, STONE_BRIDGE.end.y):
+		for bx in range(3):
+			props_layer.set_cell(Vector2i(STONE_BRIDGE.position.x + bx, y), 1, Vector2i(bx, 6 + (y % 2)))
+
+	for y in range(WOOD_BRIDGE.position.y, WOOD_BRIDGE.end.y):
+		for bx in range(3):
+			props_layer.set_cell(Vector2i(WOOD_BRIDGE.position.x + bx, y), 1, Vector2i(4 + bx, 6 + (y % 2)))
+
+	# Paint Paths
+	for x in range(5, 19):
+		for y in range(-11, -8):
+			props_layer.set_cell(Vector2i(x, y), 1, Vector2i(3, 6))
+	for y in range(-9, -4):
+		for x in range(10, 13):
+			props_layer.set_cell(Vector2i(x, y), 1, Vector2i(3, 6))
+
+	for x in range(-1, 13):
+		props_layer.set_cell(Vector2i(x, 3), 1, Vector2i(3, 6))
+		props_layer.set_cell(Vector2i(x, 4), 1, Vector2i(3, 6))
+	for y in range(-2, 4):
+		for x in range(10, 13):
+			props_layer.set_cell(Vector2i(x, y), 1, Vector2i(3, 6))
+	for x in range(-9, 0):
+		props_layer.set_cell(Vector2i(x, 3), 1, Vector2i(7, 6))
+		props_layer.set_cell(Vector2i(x, 4), 1, Vector2i(7, 6))
+	for y in range(4, 7):
+		for x in range(-9, -6):
+			props_layer.set_cell(Vector2i(x, y), 1, Vector2i(7, 6))
+
+	for y in range(10, 18):
+		for x in range(-9, -6):
+			props_layer.set_cell(Vector2i(x, y), 1, Vector2i(7, 6))
+	for x in range(-18, -6):
+		props_layer.set_cell(Vector2i(x, 17), 1, Vector2i(7, 6))
+		props_layer.set_cell(Vector2i(x, 18), 1, Vector2i(7, 6))
+
+	# --- PLACE BUILDINGS AS TILEMAPS ---
+	# 1. BEST ISLAND (Top-Right): ONLY Corporate Buildings
+	_place_tile_stamp(buildings_layer, Vector2i(9, -16), 1, Vector2i(0, 0), Vector2i(6, 5))
+	_place_tile_stamp(buildings_layer, Vector2i(4, -15), 1, Vector2i(6, 0), Vector2i(4, 4))
+	_place_tile_stamp(buildings_layer, Vector2i(16, -15), 1, Vector2i(6, 0), Vector2i(4, 4))
+
+	# 2. MIDDLE ISLAND (Mixed): Smaller Corporate + Couple of Mud Huts
+	_place_tile_stamp(buildings_layer, Vector2i(-2, -1), 1, Vector2i(6, 0), Vector2i(4, 4))
+	_place_tile_stamp(buildings_layer, Vector2i(4, -1), 1, Vector2i(6, 0), Vector2i(4, 4))
+	_place_tile_stamp(buildings_layer, Vector2i(-8, -1), 1, Vector2i(10, 0), Vector2i(4, 4))
+	_place_tile_stamp(buildings_layer, Vector2i(10, -1), 1, Vector2i(10, 0), Vector2i(4, 4))
+
+	# 3. LOWER ISLAND (Bottom-Left): ONLY Mud Huts
+	_place_tile_stamp(buildings_layer, Vector2i(-13, 13), 1, Vector2i(10, 0), Vector2i(4, 4))
+	_place_tile_stamp(buildings_layer, Vector2i(-19, 14), 1, Vector2i(10, 0), Vector2i(4, 4))
+	_place_tile_stamp(buildings_layer, Vector2i(-6, 14), 1, Vector2i(10, 0), Vector2i(4, 4))
+
+	# --- PLACE TREES, FLOWERS, ROCKS FROM free_pixel_16_woods.png ---
+	_place_tile_stamp(props_layer, Vector2i(3, -8), 0, Vector2i(17, 6), Vector2i(2, 2))
+	_place_tile_stamp(props_layer, Vector2i(17, -8), 0, Vector2i(17, 6), Vector2i(2, 2))
+	props_layer.set_cell(Vector2i(6, -7), 0, Vector2i(16, 3))
+	props_layer.set_cell(Vector2i(15, -7), 0, Vector2i(16, 3))
+
+	_place_tile_stamp(props_layer, Vector2i(-6, 4), 0, Vector2i(17, 6), Vector2i(2, 2))
+	props_layer.set_cell(Vector2i(3, 5), 0, Vector2i(5, 5))
+	props_layer.set_cell(Vector2i(8, 5), 0, Vector2i(6, 5))
+
+	_place_tile_stamp(props_layer, Vector2i(-18, 19), 0, Vector2i(19, 6), Vector2i(2, 2))
+	_place_tile_stamp(props_layer, Vector2i(-15, 19), 0, Vector2i(19, 6), Vector2i(2, 2))
+	_place_tile_stamp(props_layer, Vector2i(-5, 19), 0, Vector2i(17, 6), Vector2i(2, 2))
+	props_layer.set_cell(Vector2i(-11, 20), 0, Vector2i(14, 2))
+	props_layer.set_cell(Vector2i(-16, 12), 0, Vector2i(14, 3))
+
+	props_layer.set_cell(Vector2i(-3, -10), 0, Vector2i(15, 6))
+	props_layer.set_cell(Vector2i(16, 2), 0, Vector2i(15, 8))
+	props_layer.set_cell(Vector2i(-14, 5), 0, Vector2i(14, 8))
+
+
+func _pick_island_tile(pos: Vector2i, rect: Rect2i) -> Vector2i:
+	var left := pos.x == rect.position.x
+	var right := pos.x == rect.end.x - 1
+	var top := pos.y == rect.position.y
+	var bottom := pos.y == rect.end.y - 1
+
+	if top and left:
+		return Vector2i(10, 6)
+	if top and right:
+		return Vector2i(12, 6)
+	if bottom and left:
+		return Vector2i(10, 10)
+	if bottom and right:
+		return Vector2i(12, 10)
+	if top:
+		return Vector2i(11, 6)
+	if bottom:
+		return Vector2i(11, 10)
+	if left:
+		return Vector2i(9, 8)
+	if right:
+		return Vector2i(13, 8)
+	return Vector2i(3, 3)
+
+
+func _place_tile_stamp(layer: TileMapLayer, top_left_map: Vector2i, source_id: int, atlas_origin: Vector2i, size_tiles: Vector2i) -> void:
+	for dy in range(size_tiles.y):
+		for dx in range(size_tiles.x):
+			layer.set_cell(top_left_map + Vector2i(dx, dy), source_id, atlas_origin + Vector2i(dx, dy))
+
+
+func _style_hud() -> void:
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.95, 0.92, 0.85, 0.96)
+	panel_style.border_color = Color(0.20, 0.16, 0.12)
+>>>>>>> Stashed changes
 	panel_style.set_border_width_all(3)
 	panel_style.set_corner_radius_all(4)
 	panel_style.content_margin_left = 14
@@ -96,6 +320,7 @@ func _style_hud() -> void:
 	panel_style.content_margin_bottom = 8
 	hud_banner.add_theme_stylebox_override("panel", panel_style)
 
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 	for lbl in [dest_label, hint_label, toast_label, upper_marker, lower_marker]:
 		lbl.add_theme_font_override("font", font)
@@ -122,10 +347,20 @@ func _style_hud() -> void:
 	hint_label.text = "WASD / Arrows or Click to Walk"
 	hint_label.add_theme_color_override("font_color", Color(0.40, 0.34, 0.26))
 >>>>>>> Stashed changes
+=======
+	for lbl in [dest_label, hint_label, toast_label, corp_marker, suburb_marker, mud_marker]:
+		lbl.add_theme_font_override("font", font)
+
+	dest_label.text = "Walk across the bridges to your interview"
+	dest_label.add_theme_color_override("font_color", Color(0.16, 0.14, 0.12))
+	hint_label.text = "WASD / Arrows or Click to Walk"
+	hint_label.add_theme_color_override("font_color", Color(0.40, 0.34, 0.26))
+>>>>>>> Stashed changes
 	toast_label.visible = false
 
 
 func _setup_markers() -> void:
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 	if target_is_upper:
 		upper_marker.text = "ENTER INTERVIEW\n(" + String(current_job.company) + ")"
@@ -139,6 +374,8 @@ func _setup_markers() -> void:
 		lower_marker.add_theme_color_override("font_color", Color(1.0, 0.92, 0.35))
 =======
 	# Only show company name or job title in the area where the current job is located
+=======
+>>>>>>> Stashed changes
 	if target_district == "corporate":
 		corp_marker.text = "Corporate\n%s Interview" % String(current_job.company)
 		corp_marker.add_theme_color_override("font_color", Color(1.0, 0.94, 0.42))
@@ -159,6 +396,9 @@ func _setup_markers() -> void:
 	else:
 		mud_marker.text = "Mud Huts"
 		mud_marker.add_theme_color_override("font_color", Color(0.95, 0.97, 1.0))
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 
@@ -176,6 +416,7 @@ func _physics_process(delta: float) -> void:
 
 	pulse_time += delta
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	var marker_bob := sin(pulse_time * 4.0) * 4.0
 	if target_is_upper:
 		upper_marker.position.y = -215.0 + marker_bob
@@ -190,6 +431,15 @@ func _physics_process(delta: float) -> void:
 	else:
 		mud_marker.position.y = 148.0 + bob
 >>>>>>> Stashed changes
+=======
+	var bob := sin(pulse_time * 4.0) * 2.5
+	if target_district == "corporate":
+		corp_marker.position.y = -288.0 + bob
+	elif target_district == "suburban":
+		suburb_marker.position.y = -48.0 + bob
+	else:
+		mud_marker.position.y = 176.0 + bob
+>>>>>>> Stashed changes
 
 	var input_vec := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	if input_vec == Vector2.ZERO:
@@ -203,7 +453,11 @@ func _physics_process(delta: float) -> void:
 		player.velocity = input_vec * MOVE_SPEED
 	elif has_click_target:
 		var diff := click_target - player.global_position
+<<<<<<< Updated upstream
 		if diff.length() < 8.0:
+=======
+		if diff.length() < 5.0:
+>>>>>>> Stashed changes
 			has_click_target = false
 			player.velocity = Vector2.ZERO
 		else:
@@ -215,6 +469,7 @@ func _physics_process(delta: float) -> void:
 	player.move_and_slide()
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	# Clamp inside map bounds
 	player.global_position.x = clampf(player.global_position.x, -420.0, 420.0)
 	player.global_position.y = clampf(player.global_position.y, -420.0, 460.0)
@@ -224,12 +479,16 @@ func _physics_process(delta: float) -> void:
 >>>>>>> Stashed changes
 
 	if player.velocity.length() > 10.0:
+=======
+	if player.velocity.length() > 8.0:
+>>>>>>> Stashed changes
 		walk_bob += delta * 12.0
 	else:
 		walk_bob = 0.0
 	player_sprite.queue_redraw()
 
 
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 func _on_upper_door_entered(body: Node2D) -> void:
 	if body != player or transitioning:
@@ -248,6 +507,8 @@ func _on_lower_door_entered(body: Node2D) -> void:
 	else:
 		_show_toast("Wrong building! Your interview is at the Corporate Tower at the top.")
 =======
+=======
+>>>>>>> Stashed changes
 func _on_door_entered(body: Node2D, district: String) -> void:
 	if body != player or transitioning:
 		return
@@ -262,6 +523,9 @@ func _on_door_entered(body: Node2D, district: String) -> void:
 		elif target_district == "rural":
 			dest_name = "Mud Huts"
 		_show_toast("Your interview is at %s!" % dest_name)
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 
@@ -269,7 +533,11 @@ func _show_toast(msg: String) -> void:
 	toast_label.text = msg
 	toast_label.visible = true
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	await get_tree().create_timer(2.5).timeout
+=======
+	await get_tree().create_timer(2.2).timeout
+>>>>>>> Stashed changes
 =======
 	await get_tree().create_timer(2.2).timeout
 >>>>>>> Stashed changes
@@ -277,6 +545,7 @@ func _show_toast(msg: String) -> void:
 		toast_label.visible = false
 
 
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 func _enter_interview() -> void:
 	transitioning = true
@@ -611,3 +880,18 @@ func _draw_player() -> void:
 	var ex := clampf(facing_dir.x * 3.0, -3.0, 3.0)
 	player_sprite.draw_rect(Rect2(-5 + ex, -22 + bob, 3, 3), Color(0.08, 0.08, 0.09))
 	player_sprite.draw_rect(Rect2(2 + ex, -22 + bob, 3, 3), Color(0.08, 0.08, 0.09))
+=======
+func _draw_player() -> void:
+	var bob := sin(walk_bob) * 1.2 if absf(walk_bob) > 0.01 else 0.0
+	player_sprite.draw_circle(Vector2(0, 6), 5.5, Color(0, 0, 0, 0.28))
+	var leg_offset := sin(walk_bob) * 2.0 if absf(walk_bob) > 0.01 else 0.0
+	player_sprite.draw_rect(Rect2(-4, 2 + leg_offset, 3, 4), Color(0.18, 0.20, 0.28))
+	player_sprite.draw_rect(Rect2(1, 2 - leg_offset, 3, 4), Color(0.18, 0.20, 0.28))
+	player_sprite.draw_rect(Rect2(-5, -6 + bob, 10, 8), Color(0.86, 0.32, 0.24))
+	player_sprite.draw_rect(Rect2(-5, -6 + bob, 10, 8), Color(0.14, 0.12, 0.10), false, 1.0)
+	player_sprite.draw_rect(Rect2(-4, -14 + bob, 8, 8), Color(0.45, 0.28, 0.18))
+	player_sprite.draw_rect(Rect2(-4, -15 + bob, 8, 3), Color(0.08, 0.08, 0.09))
+	var ex := clampf(facing_dir.x * 1.5, -1.5, 1.5)
+	player_sprite.draw_rect(Rect2(-2.5 + ex, -11 + bob, 1.5, 1.5), Color(0.08, 0.08, 0.09))
+	player_sprite.draw_rect(Rect2(1 + ex, -11 + bob, 1.5, 1.5), Color(0.08, 0.08, 0.09))
+>>>>>>> Stashed changes

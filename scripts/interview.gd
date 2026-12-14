@@ -17,6 +17,7 @@ extends Control
 @onready var interviewer_mood_tag: Label = %InterviewerMoodTag
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 # Preparation Phase UI
 @onready var prep_panel: PanelContainer = %PrepPanel
 @onready var clothes_header: Label = %ClothesHeader
@@ -28,6 +29,8 @@ extends Control
 @onready var xhosa_btn: Button = %XhosaButton
 @onready var lang_desc_label: Label = %LangDescLabel
 =======
+=======
+>>>>>>> Stashed changes
 # Preparation Phase UI (Clothes only; language is chosen globally in main scene)
 @onready var prep_panel: PanelContainer = %PrepPanel
 @onready var clothes_header: Label = %ClothesHeader
@@ -35,6 +38,9 @@ extends Control
 @onready var traditional_btn: Button = %TraditionalButton
 @onready var outfit_desc_label: Label = %OutfitDescLabel
 @onready var global_lang_label: Label = %GlobalLangLabel
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 @onready var start_interview_btn: Button = %StartInterviewButton
 
@@ -45,7 +51,11 @@ extends Control
 @onready var next_dialogue_btn: Button = %NextDialogueButton
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 # Result Phase UI
+=======
+# Result Phase UI (No retry allowed)
+>>>>>>> Stashed changes
 =======
 # Result Phase UI (No retry allowed)
 >>>>>>> Stashed changes
@@ -53,6 +63,7 @@ extends Control
 @onready var result_title_label: Label = %ResultTitleLabel
 @onready var result_salary_label: Label = %ResultSalaryLabel
 @onready var result_breakdown_label: RichTextLabel = %ResultBreakdownLabel
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 @onready var retry_btn: Button = %RetryButton
 @onready var return_btn: Button = %ReturnButton
@@ -63,6 +74,8 @@ enum Language { NONE, ENGLISH, XHOSA }
 var selected_outfit: Outfit = Outfit.NONE
 var selected_language: Language = Language.NONE
 =======
+=======
+>>>>>>> Stashed changes
 @onready var return_btn: Button = %ReturnButton
 
 enum Outfit { NONE, SUIT, TRADITIONAL }
@@ -70,6 +83,9 @@ enum Language { ENGLISH, XHOSA }
 
 var selected_outfit: Outfit = Outfit.NONE
 var selected_language: Language = Language.ENGLISH
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 var current_job: Job
@@ -84,6 +100,7 @@ var colonizer_score: int = 0
 
 func _ready() -> void:
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	_load_job_context()
 	_apply_natural_theme()
 	_connect_signals()
@@ -92,6 +109,8 @@ func _ready() -> void:
 
 func _load_job_context() -> void:
 =======
+=======
+>>>>>>> Stashed changes
 	_load_job_and_language()
 	_apply_natural_theme()
 	_connect_signals()
@@ -99,12 +118,16 @@ func _load_job_context() -> void:
 
 
 func _load_job_and_language() -> void:
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 	if Globals.current_interview_job != null:
 		current_job = Globals.current_interview_job
 	else:
 		current_job = Job.create_job("Administrative Assistant", 65000.0, "Standard Corp")
 
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 	var salary_str := _format_currency(int(current_job.sallary))
 	job_info_label.text = "%s  |  %s  |  Listed Salary: %s/yr" % [
@@ -114,6 +137,8 @@ func _load_job_and_language() -> void:
 	]
 	company_plate_label.text = String(current_job.company).to_upper() + " — INTERVIEW ROOM"
 =======
+=======
+>>>>>>> Stashed changes
 	selected_language = Language.XHOSA if Globals.selected_language == "xhosa" else Language.ENGLISH
 	var lang_display := "isiXhosa" if selected_language == Language.XHOSA else "English"
 
@@ -126,6 +151,9 @@ func _load_job_and_language() -> void:
 	]
 	company_plate_label.text = String(current_job.company).to_upper() + " — INTERVIEW ROOM"
 	global_lang_label.text = "Spoken Language (from Desktop): %s" % lang_display
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 
@@ -171,7 +199,10 @@ func _apply_button_palette(btn: Button, normal_bg: Color, active_bg: Color, text
 
 func _apply_natural_theme() -> void:
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	# Warm retro-OS parchment panels matching the desktop aesthetic
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 	header_panel.add_theme_stylebox_override("panel", _make_window_style(Color(0.22, 0.36, 0.42)))
@@ -186,15 +217,21 @@ func _apply_natural_theme() -> void:
 	var dark_ink := Color(0.18, 0.15, 0.12)
 	var muted_ink := Color(0.36, 0.31, 0.26)
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	for lbl in [company_plate_label, applicant_outfit_tag, interviewer_mood_tag, clothes_header, lang_header, result_salary_label]:
 		if lbl:
 			lbl.add_theme_color_override("font_color", dark_ink)
 	for lbl in [outfit_desc_label, lang_desc_label]:
 =======
+=======
+>>>>>>> Stashed changes
 	for lbl in [company_plate_label, applicant_outfit_tag, interviewer_mood_tag, clothes_header, result_salary_label]:
 		if lbl:
 			lbl.add_theme_color_override("font_color", dark_ink)
 	for lbl in [outfit_desc_label, global_lang_label]:
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 		if lbl:
 			lbl.add_theme_color_override("font_color", muted_ink)
@@ -203,6 +240,7 @@ func _apply_natural_theme() -> void:
 
 	_apply_button_palette(suit_btn, Color(0.84, 0.88, 0.94), Color(0.22, 0.36, 0.56))
 	_apply_button_palette(traditional_btn, Color(0.96, 0.85, 0.74), Color(0.76, 0.36, 0.18))
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 	_apply_button_palette(english_btn, Color(0.84, 0.88, 0.94), Color(0.22, 0.36, 0.56))
 	_apply_button_palette(xhosa_btn, Color(0.82, 0.92, 0.84), Color(0.18, 0.52, 0.32))
@@ -215,12 +253,21 @@ func _apply_natural_theme() -> void:
 	_apply_button_palette(next_dialogue_btn, Color(0.26, 0.48, 0.62), Color(0.18, 0.36, 0.48), Color(0.98, 0.98, 0.95))
 	_apply_button_palette(return_btn, Color(0.26, 0.48, 0.62), Color(0.18, 0.36, 0.48), Color(0.98, 0.98, 0.95))
 >>>>>>> Stashed changes
+=======
+	_apply_button_palette(start_interview_btn, Color(0.32, 0.66, 0.42), Color(0.22, 0.50, 0.30), Color(0.98, 0.98, 0.95))
+	_apply_button_palette(next_dialogue_btn, Color(0.26, 0.48, 0.62), Color(0.18, 0.36, 0.48), Color(0.98, 0.98, 0.95))
+	_apply_button_palette(return_btn, Color(0.26, 0.48, 0.62), Color(0.18, 0.36, 0.48), Color(0.98, 0.98, 0.95))
+>>>>>>> Stashed changes
 
 	var labels := [
 		job_info_label, phase_label, company_plate_label,
 		applicant_outfit_tag, interviewer_mood_tag,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 		clothes_header, lang_header, outfit_desc_label, lang_desc_label,
+=======
+		clothes_header, outfit_desc_label, global_lang_label,
+>>>>>>> Stashed changes
 =======
 		clothes_header, outfit_desc_label, global_lang_label,
 >>>>>>> Stashed changes
@@ -232,8 +279,13 @@ func _apply_natural_theme() -> void:
 
 	var buttons := [
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 		suit_btn, traditional_btn, english_btn, xhosa_btn,
 		start_interview_btn, next_dialogue_btn, retry_btn, return_btn
+=======
+		suit_btn, traditional_btn,
+		start_interview_btn, next_dialogue_btn, return_btn
+>>>>>>> Stashed changes
 =======
 		suit_btn, traditional_btn,
 		start_interview_btn, next_dialogue_btn, return_btn
@@ -257,12 +309,18 @@ func _connect_signals() -> void:
 	suit_btn.pressed.connect(func(): _select_outfit(Outfit.SUIT))
 	traditional_btn.pressed.connect(func(): _select_outfit(Outfit.TRADITIONAL))
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	english_btn.pressed.connect(func(): _select_language(Language.ENGLISH))
 	xhosa_btn.pressed.connect(func(): _select_language(Language.XHOSA))
 
 	start_interview_btn.pressed.connect(_start_interview)
 	next_dialogue_btn.pressed.connect(_advance_dialogue)
 	retry_btn.pressed.connect(_reset_to_prep)
+=======
+
+	start_interview_btn.pressed.connect(_start_interview)
+	next_dialogue_btn.pressed.connect(_advance_dialogue)
+>>>>>>> Stashed changes
 =======
 
 	start_interview_btn.pressed.connect(_start_interview)
@@ -276,9 +334,14 @@ func _connect_signals() -> void:
 
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 func _reset_to_prep() -> void:
 	selected_outfit = Outfit.NONE
 	selected_language = Language.NONE
+=======
+func _init_prep() -> void:
+	selected_outfit = Outfit.NONE
+>>>>>>> Stashed changes
 =======
 func _init_prep() -> void:
 	selected_outfit = Outfit.NONE
@@ -294,12 +357,18 @@ func _init_prep() -> void:
 	suit_btn.button_pressed = false
 	traditional_btn.button_pressed = false
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	english_btn.button_pressed = false
 	xhosa_btn.button_pressed = false
 	start_interview_btn.disabled = true
 
 	outfit_desc_label.text = "Choose what to wear to the interview."
 	lang_desc_label.text = "Choose what language you will speak."
+=======
+	start_interview_btn.disabled = true
+
+	outfit_desc_label.text = "Choose what to wear to the interview."
+>>>>>>> Stashed changes
 =======
 	start_interview_btn.disabled = true
 
@@ -327,6 +396,7 @@ func _select_outfit(outfit: Outfit) -> void:
 
 	applicant_visual.queue_redraw()
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	_update_start_button()
 
 
@@ -345,6 +415,9 @@ func _select_language(lang: Language) -> void:
 
 func _update_start_button() -> void:
 	start_interview_btn.disabled = (selected_outfit == Outfit.NONE or selected_language == Language.NONE)
+=======
+	start_interview_btn.disabled = (selected_outfit == Outfit.NONE)
+>>>>>>> Stashed changes
 =======
 	start_interview_btn.disabled = (selected_outfit == Outfit.NONE)
 >>>>>>> Stashed changes
@@ -521,7 +594,10 @@ func _draw_office_backdrop() -> void:
 	var h := stage_backdrop.size.y
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	# Warm sunlit wall & sage-teal wainscoting
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 	stage_backdrop.draw_rect(Rect2(0, 0, w, h), Color(0.96, 0.90, 0.78))
@@ -529,7 +605,10 @@ func _draw_office_backdrop() -> void:
 	stage_backdrop.draw_rect(Rect2(0, h * 0.62, w, 4), Color(0.36, 0.28, 0.20))
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	# Bright window in center with blue sky, sun, and green hills
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 	var win_w := 180.0
@@ -544,6 +623,7 @@ func _draw_office_backdrop() -> void:
 	stage_backdrop.draw_line(Vector2(wx, wy + win_h * 0.5), Vector2(wx + win_w, wy + win_h * 0.5), Color(0.36, 0.26, 0.18), 3.0)
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	# Framed wall art (left)
 	stage_backdrop.draw_rect(Rect2(24, 28, 52, 40), Color(0.92, 0.58, 0.32))
 	stage_backdrop.draw_rect(Rect2(24, 28, 52, 40), Color(0.36, 0.26, 0.18), false, 3.0)
@@ -554,12 +634,20 @@ func _draw_office_backdrop() -> void:
 	stage_backdrop.draw_rect(Rect2(24, 28, 52, 40), Color(0.36, 0.26, 0.18), false, 3.0)
 
 >>>>>>> Stashed changes
+=======
+	stage_backdrop.draw_rect(Rect2(24, 28, 52, 40), Color(0.92, 0.58, 0.32))
+	stage_backdrop.draw_rect(Rect2(24, 28, 52, 40), Color(0.36, 0.26, 0.18), false, 3.0)
+
+>>>>>>> Stashed changes
 	stage_backdrop.draw_rect(Rect2(w - 58, h * 0.62 - 26, 28, 26), Color(0.76, 0.40, 0.24))
 	stage_backdrop.draw_circle(Vector2(w - 44, h * 0.62 - 38), 18, Color(0.24, 0.62, 0.32))
 	stage_backdrop.draw_circle(Vector2(w - 54, h * 0.62 - 44), 12, Color(0.32, 0.72, 0.38))
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	# Warm mahogany office desk across the bottom
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 	stage_backdrop.draw_rect(Rect2(0, h - 22, w, 22), Color(0.48, 0.28, 0.16))
@@ -614,6 +702,7 @@ func _draw_interviewer() -> void:
 	interviewer_visual.draw_rect(Rect2(cx - 12, 42, 6, 6), Color(0.12, 0.12, 0.14))
 	interviewer_visual.draw_rect(Rect2(cx + 6, 42, 6, 6), Color(0.12, 0.12, 0.14))
 
+<<<<<<< Updated upstream
 	if dialogue_panel.visible or result_panel.visible:
 		if colonizer_score == 2:
 			interviewer_visual.draw_rect(Rect2(cx - 8, 58, 16, 4), Color(0.18, 0.58, 0.28))
@@ -622,6 +711,8 @@ func _draw_interviewer() -> void:
 		else:
 			interviewer_visual.draw_rect(Rect2(cx - 8, 60, 16, 4), Color(0.72, 0.22, 0.22))
 
+=======
+>>>>>>> Stashed changes
 	interviewer_visual.draw_rect(Rect2(cx - 42, 76, 84, 84), Color(0.16, 0.20, 0.28))
 	interviewer_visual.draw_rect(Rect2(cx - 12, 76, 24, 32), Color(0.96, 0.96, 0.98))
 	interviewer_visual.draw_rect(Rect2(cx - 4, 78, 8, 36), Color(0.86, 0.68, 0.22))

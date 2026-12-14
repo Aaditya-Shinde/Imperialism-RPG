@@ -16,7 +16,11 @@ func refresh_jobs():
 		var vbox = VBoxContainer.new()
 		var grid = HBoxContainer.new()
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 		grid.add_theme_constant_override("separation", 100)
+=======
+		grid.add_theme_constant_override("separation", 60)
+>>>>>>> Stashed changes
 =======
 		grid.add_theme_constant_override("separation", 60)
 >>>>>>> Stashed changes
@@ -32,6 +36,12 @@ func refresh_jobs():
 		company.text = job.company
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+		var salary = Label.new()
+		salary.text = "$" + str(int(job.sallary / 1000.0)) + "k/yr"
+
+>>>>>>> Stashed changes
 =======
 		var salary = Label.new()
 		salary.text = "$" + str(int(job.sallary / 1000.0)) + "k/yr"
@@ -59,6 +69,7 @@ func refresh_jobs():
 		jobs.add_child(job_node)
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 		title.add_theme_font_size_override("font_size", 64)
 		company.add_theme_font_size_override("font_size", 64)
 		apply_button.add_theme_font_size_override("font_size", 64)
@@ -66,9 +77,14 @@ func refresh_jobs():
 		title.add_theme_font_override("font", font)
 		company.add_theme_font_override("font", font)
 =======
+=======
+>>>>>>> Stashed changes
 		for lbl in [title, company, salary]:
 			lbl.add_theme_font_size_override("font_size", 56)
 			lbl.add_theme_font_override("font", font)
 		apply_button.add_theme_font_size_override("font_size", 56)
 		apply_button.add_theme_font_override("font", font)
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes

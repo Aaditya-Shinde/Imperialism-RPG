@@ -5,6 +5,12 @@ var jobs = []
 var current_interview_job: Job = null
 var hired_jobs: Array = []
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+
+# Global language choice set in main scene ("english" or "xhosa")
+var selected_language: String = "english"
+>>>>>>> Stashed changes
 =======
 
 # Global language choice set in main scene ("english" or "xhosa")
@@ -119,6 +125,7 @@ func remove_job(job):
 	jobs.erase(job)
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 func job_loop():
 	add_job(Job.create_job(job_titles.pick_random(), randi_range(50000, 100000), companies.pick_random()))
 	var timer = Timer.new()
@@ -138,6 +145,15 @@ func _spawn_corporate_job() -> void:
 		corporate_companies.pick_random()
 	))
 
+=======
+func _spawn_corporate_job() -> void:
+	add_job(Job.create_job(
+		corporate_job_titles.pick_random(),
+		randi_range(80000, 140000),
+		corporate_companies.pick_random()
+	))
+
+>>>>>>> Stashed changes
 func _spawn_suburban_job() -> void:
 	add_job(Job.create_job(
 		suburban_job_titles.pick_random(),
@@ -170,6 +186,9 @@ func job_loop():
 		job_loop()
 	)
 
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 func _process(_delta: float) -> void:
 	pass
