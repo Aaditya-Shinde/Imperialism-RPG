@@ -10,6 +10,7 @@ func _on_notes_pressed() -> void:
 	var win: Application = preload("res://scenes/application.tscn").instantiate()
 	add_child(win)
 	win.content_scale = Vector2(0.3, 0.3)
+	win.global_position += Vector2(randi_range(-1000, 1000)/100, randi_range(-1000, 1000)/100)
 	win.add_content(preload("res://scenes/apps/notes.tscn").instantiate())
 
 
