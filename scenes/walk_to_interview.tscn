@@ -1,0 +1,110 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3k9m2p7q4r8s"]
+
+[ext_resource type="Script" path="res://scripts/walk_to_interview.gd" id="1_walk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(10, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(28, 22)
+
+[node name="WalkToInterview" type="Node2D"]
+script = ExtResource("1_walk")
+
+[node name="OceanLayer" type="TileMapLayer" parent="."]
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+
+[node name="PropsLayer" type="TileMapLayer" parent="."]
+
+[node name="BuildingsLayer" type="TileMapLayer" parent="."]
+
+[node name="CorpDoorArea" type="Area2D" parent="."]
+position = Vector2(192, -172)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorpDoorArea"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="SuburbDoorArea" type="Area2D" parent="."]
+position = Vector2(0, 52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SuburbDoorArea"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="MudDoorArea" type="Area2D" parent="."]
+position = Vector2(-176, 276)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MudDoorArea"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="CorpMarker" type="Label" parent="."]
+offset_left = 102.0
+offset_top = -288.0
+offset_right = 282.0
+offset_bottom = -246.0
+theme_override_colors/font_outline_color = Color(0.12, 0.10, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Corporate"
+horizontal_alignment = 1
+
+[node name="SuburbMarker" type="Label" parent="."]
+offset_left = -90.0
+offset_top = -48.0
+offset_right = 90.0
+offset_bottom = -6.0
+theme_override_colors/font_outline_color = Color(0.12, 0.10, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Suburbs"
+horizontal_alignment = 1
+
+[node name="MudMarker" type="Label" parent="."]
+offset_left = -266.0
+offset_top = 176.0
+offset_right = -86.0
+offset_bottom = 218.0
+theme_override_colors/font_outline_color = Color(0.12, 0.10, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Mud Huts"
+horizontal_alignment = 1
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(40, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Sprite" type="Node2D" parent="Player"]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(2.2, 2.2)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBanner" type="PanelContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 58.0
+grow_horizontal = 2
+
+[node name="HBox" type="HBoxContainer" parent="HUD/TopBanner"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DestLabel" type="Label" parent="HUD/TopBanner/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Walk across the bridges to your interview"
+
+[node name="HintLabel" type="Label" parent="HUD/TopBanner/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "WASD / Arrows or Click to Walk"

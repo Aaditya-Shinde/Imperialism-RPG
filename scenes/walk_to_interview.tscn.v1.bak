@@ -1,0 +1,121 @@
+[gd_scene load_steps=6 format=3 uid="uid://d3k9m2p7q4r8s"]
+
+[ext_resource type="Script" path="res://scripts/walk_to_interview.gd" id="1_walk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(20, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_upper_wall"]
+size = Vector2(320, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lower_wall"]
+size = Vector2(150, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(68, 44)
+
+[node name="WalkToInterview" type="Node2D"]
+script = ExtResource("1_walk")
+
+[node name="WorldCanvas" type="Node2D" parent="."]
+
+[node name="UpperBuildingBody" type="StaticBody2D" parent="."]
+position = Vector2(0, -345)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperBuildingBody"]
+shape = SubResource("RectangleShape2D_upper_wall")
+
+[node name="LowerBuildingBody" type="StaticBody2D" parent="."]
+position = Vector2(0, 325)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerBuildingBody"]
+shape = SubResource("RectangleShape2D_lower_wall")
+
+[node name="UpperDoorArea" type="Area2D" parent="."]
+position = Vector2(0, -238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperDoorArea"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="LowerDoorArea" type="Area2D" parent="."]
+position = Vector2(0, 385)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerDoorArea"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="UpperMarker" type="Label" parent="."]
+offset_left = -150.0
+offset_top = -215.0
+offset_right = 150.0
+offset_bottom = -165.0
+theme_override_font_sizes/font_size = 18
+text = "Corporate Heights"
+horizontal_alignment = 1
+
+[node name="LowerMarker" type="Label" parent="."]
+offset_left = -150.0
+offset_top = 245.0
+offset_right = 150.0
+offset_bottom = 295.0
+theme_override_font_sizes/font_size = 18
+text = "Lower District"
+horizontal_alignment = 1
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(0, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Sprite" type="Node2D" parent="Player"]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(1.2, 1.2)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBanner" type="PanelContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 58.0
+grow_horizontal = 2
+
+[node name="HBox" type="HBoxContainer" parent="HUD/TopBanner"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DestLabel" type="Label" parent="HUD/TopBanner/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Interview Location"
+
+[node name="HintLabel" type="Label" parent="HUD/TopBanner/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "WASD / Arrows or Click to Walk"
+horizontal_alignment = 2
+
+[node name="ToastLabel" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -64.0
+offset_right = 280.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.92, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.10, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Wrong building!"
+horizontal_alignment = 1

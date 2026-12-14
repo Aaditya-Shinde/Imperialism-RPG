@@ -70,6 +70,38 @@ offset_bottom = 648.0
 scale = Vector2(0.999, 1)
 texture = ExtResource("2_0wfyh")
 
+[node name="LanguageBar" type="PanelContainer" parent="CanvasModulate" unique_id=1963631818]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -178.0
+offset_bottom = 25.0
+grow_horizontal = 0
+
+[node name="HBox" type="HBoxContainer" parent="CanvasModulate/LanguageBar" unique_id=93673156]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="LangLabel" type="Label" parent="CanvasModulate/LanguageBar/HBox" unique_id=1684802670]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Language:"
+
+[node name="EnglishBtn" type="Button" parent="CanvasModulate/LanguageBar/HBox" unique_id=238859183]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+text = "English"
+
+[node name="XhosaBtn" type="Button" parent="CanvasModulate/LanguageBar/HBox" unique_id=598339129]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+text = "isiXhosa"
+
 [node name="GridContainer" type="GridContainer" parent="CanvasModulate" unique_id=500623961]
 offset_right = 233.0
 offset_bottom = 75.0
