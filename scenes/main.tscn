@@ -44,6 +44,36 @@ custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 text = "EMAIL"
 
+[node name="LanguageBar" type="PanelContainer" parent="."]
+offset_left = -116.5
+offset_top = 52.0
+offset_right = 116.5
+offset_bottom = 86.0
+
+[node name="HBox" type="HBoxContainer" parent="LanguageBar"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="LangLabel" type="Label" parent="LanguageBar/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Language:"
+
+[node name="EnglishBtn" type="Button" parent="LanguageBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+theme_override_font_sizes/font_size = 12
+text = "English"
+
+[node name="XhosaBtn" type="Button" parent="LanguageBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+theme_override_font_sizes/font_size = 12
+text = "isiXhosa"
+
 [connection signal="pressed" from="GridContainer/Button" to="." method="_on_notes_pressed"]
 [connection signal="pressed" from="GridContainer/Button3" to="." method="_on_jobs_pressed"]
 [connection signal="pressed" from="GridContainer/Button2" to="." method="_email_button_pressed"]

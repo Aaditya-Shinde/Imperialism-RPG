@@ -1,0 +1,111 @@
+extends Node
+
+var emails = []
+var jobs = []
+var current_interview_job: Job = null
+var hired_jobs: Array = []
+
+signal email_updated
+signal jobs_updated
+
+var corporate_job_titles = [
+	"Software Engineer",
+	"Product Manager",
+	"Financial Analyst",
+	"Operations Manager",
+	"Data Scientist",
+	"Marketing Manager",
+	"Account Executive",
+	"UX/UI Designer",
+	"Project Manager",
+	"Executive Assistant",
+	"Accountant",
+]
+
+var corporate_companies = [
+	"Nike",
+	"Amazon",
+	"Google",
+	"Apple",
+	"Microsoft",
+	"JPMorgan Chase",
+	"Goldman Sachs",
+	"Meta",
+	"Netflix",
+	"Deloitte",
+	"Coca-Cola",
+	"Walt Disney",
+]
+
+var low_pay_job_titles = [
+	"Toilet Cleaner",
+	"Maid",
+	"Janitor",
+	"Dishwasher",
+	"Custodian",
+	"Domestic Worker",
+	"Street Sweeper",
+	"General Laborer",
+]
+
+var low_pay_employers = [
+	"Metro Sanitation",
+	"City Cleaners Co.",
+	"QuickClean Services",
+	"Township Maintenance",
+	"Local Diner",
+	"District Grounds",
+]
+
+
+func _ready() -> void:
+	# Seed initial mix of high-paying corporate and low-paying jobs
+	_spawn_corporate_job()
+	_spawn_low_pay_job()
+	job_loop.call_deferred()
+
+func add_email(email):
+	emails.append(email)
+	email_updated.emit()
+
+func remove_email(email):
+	emails.erase(email)
+
+func add_job(job):
+	jobs.append(job)
+	jobs_updated.emit()
+
+func remove_job(job):
+	jobs.erase(job)
+
+func _spawn_corporate_job() -> void:
+	add_job(Job.create_job(
+		corporate_job_titles.pick_random(),
+		randi_range(80000, 140000),
+		corporate_companies.pick_random()
+	))
+
+func _spawn_low_pay_job() -> void:
+	add_job(Job.create_job(
+		low_pay_job_titles.pick_random(),
+		randi_range(18000, 36000),
+		low_pay_employers.pick_random()
+	))
+
+func job_loop():
+	if randf() < 0.5:
+		_spawn_corporate_job()
+	else:
+		_spawn_low_pay_job()
+
+	var timer = Timer.new()
+	timer.one_shot = true
+	get_tree().root.add_child(timer)
+	timer.start(20)
+	timer.timeout.connect(func():
+		timer.queue_free()
+		job_loop()
+	)
+
+func _process(_delta: float) -> void:
+	pass

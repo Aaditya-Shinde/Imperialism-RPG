@@ -48,8 +48,13 @@ theme_override_constants/separation = 16
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+<<<<<<< Updated upstream
 theme_override_font_sizes/font_size = 20
 text = "Company | Role | Listed Salary: $65,000/yr"
+=======
+theme_override_font_sizes/font_size = 19
+text = "Company | Role | Listed: $65,000/yr | Language: English"
+>>>>>>> Stashed changes
 
 [node name="PhaseLabel" type="Label" parent="MarginContainer/MainVBox/HeaderPanel/HeaderHBox"]
 unique_name_in_owner = true
@@ -127,6 +132,7 @@ size_flags_vertical = 3
 [node name="PrepVBox" type="VBoxContainer" parent="MarginContainer/MainVBox/PrepPanel"]
 layout_mode = 2
 theme_override_constants/separation = 12
+<<<<<<< Updated upstream
 
 [node name="ChoicesHBox" type="HBoxContainer" parent="MarginContainer/MainVBox/PrepPanel/PrepVBox"]
 layout_mode = 2
@@ -153,19 +159,47 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 size_flags_horizontal = 3
+=======
+alignment = 1
+
+[node name="ClothesHeader" type="Label" parent="MarginContainer/MainVBox/PrepPanel/PrepVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Choose Your Attire"
+horizontal_alignment = 1
+
+[node name="ClothesButtons" type="HBoxContainer" parent="MarginContainer/MainVBox/PrepPanel/PrepVBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="SuitButton" type="Button" parent="MarginContainer/MainVBox/PrepPanel/PrepVBox/ClothesButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+>>>>>>> Stashed changes
 toggle_mode = true
 theme_override_font_sizes/font_size = 18
 text = "3-Piece Suit"
 
+<<<<<<< Updated upstream
 [node name="TraditionalButton" type="Button" parent="MarginContainer/MainVBox/PrepPanel/PrepVBox/ChoicesHBox/ClothesVBox/ClothesButtons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 size_flags_horizontal = 3
+=======
+[node name="TraditionalButton" type="Button" parent="MarginContainer/MainVBox/PrepPanel/PrepVBox/ClothesButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+>>>>>>> Stashed changes
 toggle_mode = true
 theme_override_font_sizes/font_size = 18
 text = "Traditional Wear (SA)"
 
+<<<<<<< Updated upstream
 [node name="OutfitDescLabel" type="Label" parent="MarginContainer/MainVBox/PrepPanel/PrepVBox/ChoicesHBox/ClothesVBox"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -212,6 +246,22 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 15
 text = "Choose what language you will speak."
 autowrap_mode = 3
+=======
+[node name="OutfitDescLabel" type="Label" parent="MarginContainer/MainVBox/PrepPanel/PrepVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Choose what to wear to the interview."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="GlobalLangLabel" type="Label" parent="MarginContainer/MainVBox/PrepPanel/PrepVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Spoken Language (from Desktop): English"
+horizontal_alignment = 1
+>>>>>>> Stashed changes
 
 [node name="StartInterviewButton" type="Button" parent="MarginContainer/MainVBox/PrepPanel/PrepVBox"]
 unique_name_in_owner = true
@@ -285,6 +335,7 @@ theme_override_font_sizes/bold_font_size = 17
 bbcode_enabled = true
 text = "Breakdown..."
 
+<<<<<<< Updated upstream
 [node name="ResultButtonsHBox" type="HBoxContainer" parent="MarginContainer/MainVBox/ResultPanel/ResultVBox"]
 layout_mode = 2
 theme_override_constants/separation = 20
@@ -301,5 +352,12 @@ text = "Retry (Different Choices)"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 44)
 layout_mode = 2
+=======
+[node name="ReturnButton" type="Button" parent="MarginContainer/MainVBox/ResultPanel/ResultVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+>>>>>>> Stashed changes
 theme_override_font_sizes/font_size = 18
 text = "Return to Desktop"

@@ -1,10 +1,15 @@
+<<<<<<< Updated upstream
 [gd_scene load_steps=6 format=3 uid="uid://d3k9m2p7q4r8s"]
+=======
+[gd_scene load_steps=7 format=3 uid="uid://d3k9m2p7q4r8s"]
+>>>>>>> Stashed changes
 
 [ext_resource type="Script" path="res://scripts/walk_to_interview.gd" id="1_walk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(20, 20)
 
+<<<<<<< Updated upstream
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upper_wall"]
 size = Vector2(320, 150)
 
@@ -13,12 +18,26 @@ size = Vector2(150, 75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(68, 44)
+=======
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corp_wall"]
+size = Vector2(150, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_suburb_wall"]
+size = Vector2(72, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mud_wall"]
+size = Vector2(88, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(54, 40)
+>>>>>>> Stashed changes
 
 [node name="WalkToInterview" type="Node2D"]
 script = ExtResource("1_walk")
 
 [node name="WorldCanvas" type="Node2D" parent="."]
 
+<<<<<<< Updated upstream
 [node name="UpperBuildingBody" type="StaticBody2D" parent="."]
 position = Vector2(0, -345)
 
@@ -63,6 +82,79 @@ horizontal_alignment = 1
 
 [node name="Player" type="CharacterBody2D" parent="."]
 position = Vector2(0, 12)
+=======
+[node name="CorpBuildingBody" type="StaticBody2D" parent="."]
+position = Vector2(245, -385)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorpBuildingBody"]
+shape = SubResource("RectangleShape2D_corp_wall")
+
+[node name="SuburbBuildingBody" type="StaticBody2D" parent="."]
+position = Vector2(-10, -56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SuburbBuildingBody"]
+shape = SubResource("RectangleShape2D_suburb_wall")
+
+[node name="MudBuildingBody" type="StaticBody2D" parent="."]
+position = Vector2(-265, 225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MudBuildingBody"]
+shape = SubResource("RectangleShape2D_mud_wall")
+
+[node name="CorpDoorArea" type="Area2D" parent="."]
+position = Vector2(245, -312)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorpDoorArea"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="SuburbDoorArea" type="Area2D" parent="."]
+position = Vector2(-10, -14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SuburbDoorArea"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="MudDoorArea" type="Area2D" parent="."]
+position = Vector2(-265, 278)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MudDoorArea"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="CorpMarker" type="Label" parent="."]
+offset_left = 105.0
+offset_top = -320.0
+offset_right = 385.0
+offset_bottom = -268.0
+theme_override_colors/font_outline_color = Color(0.12, 0.10, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Corporate"
+horizontal_alignment = 1
+
+[node name="SuburbMarker" type="Label" parent="."]
+offset_left = -150.0
+offset_top = -48.0
+offset_right = 130.0
+offset_bottom = 4.0
+theme_override_colors/font_outline_color = Color(0.12, 0.10, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Suburbs"
+horizontal_alignment = 1
+
+[node name="MudMarker" type="Label" parent="."]
+offset_left = -405.0
+offset_top = 148.0
+offset_right = -125.0
+offset_bottom = 200.0
+theme_override_colors/font_outline_color = Color(0.12, 0.10, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Mud Huts"
+horizontal_alignment = 1
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(70, 20)
+>>>>>>> Stashed changes
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 shape = SubResource("RectangleShape2D_player")
@@ -70,7 +162,11 @@ shape = SubResource("RectangleShape2D_player")
 [node name="Sprite" type="Node2D" parent="Player"]
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
+<<<<<<< Updated upstream
 zoom = Vector2(1.2, 1.2)
+=======
+zoom = Vector2(1.15, 1.15)
+>>>>>>> Stashed changes
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
@@ -93,7 +189,11 @@ theme_override_constants/separation = 16
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
+<<<<<<< Updated upstream
 text = "Interview Location"
+=======
+text = "Walk to your interview"
+>>>>>>> Stashed changes
 
 [node name="HintLabel" type="Label" parent="HUD/TopBanner/HBox"]
 layout_mode = 2
