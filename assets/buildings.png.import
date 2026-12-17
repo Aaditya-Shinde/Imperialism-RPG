@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjoiy5dhjyq8h"
-path="res://.godot/imported/buildings_tileset.png-3ef529125bafca135dfbcadbfcb85708.ctex"
+uid="uid://b2p0egtnf7tv2"
+path="res://.godot/imported/buildings.png-93e0954f6f5c1ad433b73f9ff2e9fc87.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/buildings_tileset.png"
-dest_files=["res://.godot/imported/buildings_tileset.png-3ef529125bafca135dfbcadbfcb85708.ctex"]
+source_file="res://assets/buildings.png"
+dest_files=["res://.godot/imported/buildings.png-93e0954f6f5c1ad433b73f9ff2e9fc87.ctex"]
 
 [params]
 

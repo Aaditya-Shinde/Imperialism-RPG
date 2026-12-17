@@ -64,11 +64,66 @@ zoom = Vector2(3, 3)
 [node name="CanvasModulate" type="CanvasLayer" parent="." unique_id=1696581691]
 layer = -1
 
-[node name="Background" type="TextureRect" parent="CanvasModulate" unique_id=1442280182]
+[node name="Background5" type="TextureRect" parent="CanvasModulate" unique_id=1843390358]
+offset_left = -0.00036621097
+offset_top = -648.0
+offset_right = 1153.1528
+scale = Vector2(0.999, 1)
+texture = ExtResource("2_0wfyh")
+flip_v = true
+
+[node name="Background2" type="TextureRect" parent="CanvasModulate" unique_id=151291182]
+offset_left = 1152.0
+offset_right = 2305.1533
+offset_bottom = 648.0
+scale = Vector2(0.999, 1)
+texture = ExtResource("2_0wfyh")
+flip_h = true
+
+[node name="Background4" type="TextureRect" parent="CanvasModulate" unique_id=1212712895]
+offset_left = -0.15222168
+offset_top = -648.0
+offset_right = 1153.001
+scale = Vector2(0.999, 1)
+texture = ExtResource("2_0wfyh")
+flip_v = true
+
+[node name="Background3" type="TextureRect" parent="CanvasModulate" unique_id=642795216]
+offset_top = 648.0
+offset_right = 1153.1533
+offset_bottom = 1296.0
+scale = Vector2(0.999, 1)
+texture = ExtResource("2_0wfyh")
+flip_h = true
+
+[node name="Background6" type="TextureRect" parent="CanvasModulate" unique_id=2008135229]
 offset_right = 1153.1532
 offset_bottom = 648.0
 scale = Vector2(0.999, 1)
 texture = ExtResource("2_0wfyh")
+
+[node name="Background7" type="TextureRect" parent="CanvasModulate" unique_id=226994119]
+offset_left = 2304.0002
+offset_right = 3457.1536
+offset_bottom = 648.0
+scale = Vector2(0.999, 1)
+texture = ExtResource("2_0wfyh")
+
+[node name="Background" type="TextureRect" parent="CanvasModulate" unique_id=1442280182]
+offset_left = -1152.0
+offset_right = 1.1531982
+offset_bottom = 648.0
+scale = Vector2(0.999, 1)
+texture = ExtResource("2_0wfyh")
+flip_h = true
+
+[node name="Background8" type="TextureRect" parent="CanvasModulate" unique_id=827608062]
+offset_left = 3456.0
+offset_right = 4609.1533
+offset_bottom = 648.0
+scale = Vector2(0.999, 1)
+texture = ExtResource("2_0wfyh")
+flip_h = true
 
 [node name="LanguageBar" type="PanelContainer" parent="CanvasModulate" unique_id=1963631818]
 anchors_preset = 1
