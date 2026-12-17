@@ -140,29 +140,40 @@ func _apply_natural_theme() -> void:
 		if lbl:
 			lbl.add_theme_color_override("font_color", muted_ink)
 
-	for node in [
+	speaker_label.add_theme_color_override("font_color", Color(0.16, 0.36, 0.48))
+
+	_apply_button_palette(suit_btn, Color(0.84, 0.88, 0.94), Color(0.22, 0.36, 0.56))
+	_apply_button_palette(traditional_btn, Color(0.96, 0.85, 0.74), Color(0.76, 0.36, 0.18))
+	_apply_button_palette(start_interview_btn, Color(0.32, 0.66, 0.42), Color(0.22, 0.50, 0.30), Color(0.98, 0.98, 0.95))
+	_apply_button_palette(next_dialogue_btn, Color(0.26, 0.48, 0.62), Color(0.18, 0.36, 0.48), Color(0.98, 0.98, 0.95))
+	_apply_button_palette(return_btn, Color(0.26, 0.48, 0.62), Color(0.18, 0.36, 0.48), Color(0.98, 0.98, 0.95))
+
+	var labels := [
 		job_info_label, phase_label, company_plate_label,
-		applicant_outfit_tag, interviewer_mood_tag, clothes_header,
-		outfit_desc_label, global_lang_label, speaker_label,
-		result_title_label, result_salary_label
-	]:
-		if node:
-			node.add_theme_font_override("font", font)
+		applicant_outfit_tag, interviewer_mood_tag,
+		clothes_header, outfit_desc_label, global_lang_label,
+		speaker_label, result_title_label, result_salary_label
+	]
+	for lbl in labels:
+		if lbl:
+			lbl.add_theme_font_override("font", font)
 
-	for rtl in [dialogue_text, result_breakdown_label]:
-		if rtl:
-			rtl.add_theme_font_override("normal_font", font)
-			rtl.add_theme_color_override("default_color", dark_ink)
-
-	for btn in [suit_btn, traditional_btn]:
+	var buttons := [
+		suit_btn, traditional_btn,
+		start_interview_btn, next_dialogue_btn, return_btn
+	]
+	for btn in buttons:
 		if btn:
 			btn.add_theme_font_override("font", font)
-			_apply_button_palette(btn, Color(0.88, 0.84, 0.76), Color(0.24, 0.42, 0.50))
 
-	for btn in [start_interview_btn, next_dialogue_btn, return_btn]:
-		if btn:
-			btn.add_theme_font_override("font", font)
-			_apply_button_palette(btn, Color(0.76, 0.86, 0.74), Color(0.22, 0.46, 0.32))
+	if dialogue_text:
+		dialogue_text.add_theme_font_override("normal_font", font)
+		dialogue_text.add_theme_font_override("bold_font", font)
+		dialogue_text.add_theme_color_override("default_color", dark_ink)
+	if result_breakdown_label:
+		result_breakdown_label.add_theme_font_override("normal_font", font)
+		result_breakdown_label.add_theme_font_override("bold_font", font)
+		result_breakdown_label.add_theme_color_override("default_color", dark_ink)
 
 
 func _connect_signals() -> void:
@@ -172,26 +183,32 @@ func _connect_signals() -> void:
 	next_dialogue_btn.pressed.connect(_advance_dialogue)
 	return_btn.pressed.connect(_return_to_desktop)
 
-	stage_backdrop.draw.connect(_draw_stage)
+	stage_backdrop.draw.connect(_draw_office_backdrop)
 	applicant_visual.draw.connect(_draw_applicant)
 	interviewer_visual.draw.connect(_draw_interviewer)
 
 
 func _init_prep() -> void:
 	selected_outfit = Outfit.NONE
-	phase_label.text = "PHASE 1: PREPARATION"
+	hired = false
+	offered_salary = 0
+
+	phase_label.text = "PREPARATION"
 	prep_panel.visible = true
 	dialogue_panel.visible = false
 	result_panel.visible = false
 
 	suit_btn.button_pressed = false
 	traditional_btn.button_pressed = false
-	outfit_desc_label.text = "Select an outfit before entering the interview."
-	applicant_outfit_tag.text = "Outfit: Unselected"
-	interviewer_mood_tag.text = "Interviewer: Waiting"
 	start_interview_btn.disabled = true
 
-	_redraw_stage()
+	outfit_desc_label.text = "Choose what to wear to the interview."
+	applicant_outfit_tag.text = "You (Unprepared)"
+	interviewer_mood_tag.text = "Interviewer (Waiting)"
+
+	stage_backdrop.queue_redraw()
+	applicant_visual.queue_redraw()
+	interviewer_visual.queue_redraw()
 
 
 func _select_outfit(outfit: Outfit) -> void:
@@ -200,141 +217,161 @@ func _select_outfit(outfit: Outfit) -> void:
 	traditional_btn.button_pressed = (outfit == Outfit.TRADITIONAL)
 
 	if outfit == Outfit.SUIT:
-		outfit_desc_label.text = "Western Business Suit — Appeals to corporate expectations."
-		applicant_outfit_tag.text = "Outfit: Business Suit"
+		outfit_desc_label.text = "3-Piece Suit: Tailored Western jacket, waistcoat, and tie. Matches colonial corporate norms."
+		applicant_outfit_tag.text = "You (3-Piece Suit)"
 	else:
-		outfit_desc_label.text = "Traditional Xhosa Attire — Honors cultural heritage and authenticity."
-		applicant_outfit_tag.text = "Outfit: Traditional Attire"
+		outfit_desc_label.text = "Traditional Wear (Umbhaco): Classic South African Xhosa woven wrap with geometric trim and beaded collar."
+		applicant_outfit_tag.text = "You (Traditional Wear)"
 
-	start_interview_btn.disabled = false
-	_redraw_stage()
+	applicant_visual.queue_redraw()
+	start_interview_btn.disabled = (selected_outfit == Outfit.NONE)
 
 
 func _start_interview() -> void:
-	if selected_outfit == Outfit.NONE:
-		return
-
-	_evaluate_interview()
-	_build_dialogue()
-
-	phase_label.text = "PHASE 2: INTERVIEW"
 	prep_panel.visible = false
 	dialogue_panel.visible = true
 	result_panel.visible = false
+	phase_label.text = "INTERVIEW IN PROGRESS"
 
+	_evaluate_interview()
+	_build_dialogue()
 	dialogue_index = 0
 	_show_current_dialogue()
-	_redraw_stage()
+	interviewer_visual.queue_redraw()
 
 
 func _evaluate_interview() -> void:
-	# Calculate cultural assimilation vs. authenticity alignment based on job pay tier
-	var is_high_pay := current_job.sallary >= 80000.0
-	var is_mid_pay := current_job.sallary >= 45000.0 and not is_high_pay
-
 	colonizer_score = 0
 	if selected_outfit == Outfit.SUIT:
-		colonizer_score += 50
+		colonizer_score += 1
 	if selected_language == Language.ENGLISH:
-		colonizer_score += 50
+		colonizer_score += 1
 
-	if is_high_pay:
-		# High-paying corporate roles reward Western assimilation
-		hire_chance = 0.20 + (colonizer_score / 100.0) * 0.70
-	elif is_mid_pay:
-		# Mid-tier suburban roles are balanced
-		hire_chance = 0.55 + (0.15 if selected_outfit == Outfit.SUIT else 0.0)
-	else:
-		# Local/rural roles value cultural authenticity (isiXhosa + Traditional attire)
-		hire_chance = 0.25 + ((100 - colonizer_score) / 100.0) * 0.65
+	var base_salary := float(current_job.sallary)
 
-	hire_chance = clampf(hire_chance, 0.10, 0.95)
-	hired = randf() <= hire_chance
-
-	var multiplier := 1.0
-	if selected_outfit == Outfit.SUIT and is_high_pay:
-		multiplier += 0.08
-	elif selected_outfit == Outfit.TRADITIONAL and not is_high_pay:
-		multiplier += 0.08
-	offered_salary = int(round(current_job.sallary * multiplier))
+	match colonizer_score:
+		2:
+			hire_chance = 0.90
+			hired = randf() < hire_chance
+			offered_salary = int(round(base_salary * randf_range(1.15, 1.30)))
+			interviewer_mood_tag.text = "Interviewer (Impressed)"
+		1:
+			hire_chance = 0.50
+			hired = randf() < hire_chance
+			offered_salary = int(round(base_salary * randf_range(0.70, 0.85)))
+			interviewer_mood_tag.text = "Interviewer (Skeptical)"
+		_:
+			hire_chance = 0.15
+			hired = randf() < hire_chance
+			offered_salary = int(round(base_salary * randf_range(0.45, 0.55)))
+			interviewer_mood_tag.text = "Interviewer (Dismissive)"
 
 
 func _build_dialogue() -> void:
+	dialogue_lines.clear()
 	var company := String(current_job.company)
-	var lang_is_xhosa := selected_language == Language.XHOSA
-	var outfit_is_trad := selected_outfit == Outfit.TRADITIONAL
+	var role := current_job.title
 
-	dialogue_lines = [
-		{
-			"speaker": "Interviewer (%s)" % company,
-			"text": "Welcome to %s. Please have a seat so we can discuss the %s position." % [company, current_job.title]
-		},
-		{
-			"speaker": "You",
-			"text": "Molo! Ndinovuyo ukuba lapha namhlanje." if lang_is_xhosa else "Good morning! Thank you for having me in today."
-		},
-		{
-			"speaker": "Interviewer (%s)" % company,
-			"text": (
-				"I see you came dressed in traditional attire and spoke in isiXhosa."
-				if (lang_is_xhosa and outfit_is_trad) else
-				"Your presentation certainly reflects our corporate standards."
-				if (not lang_is_xhosa and not outfit_is_trad) else
-				"Interesting combination of attire and communication style for our workplace."
-			)
-		},
-		{
-			"speaker": "Interviewer (%s)" % company,
-			"text": "We have made our hiring decision. Let's review the outcome."
-		}
-	]
+	var attire_reaction := ""
+	if selected_outfit == Outfit.SUIT:
+		attire_reaction = "Good morning. I must say, that three-piece suit shows you understand how we present ourselves at %s." % company
+	else:
+		attire_reaction = "Hmm... I see you've chosen traditional South African attire today. That's certainly... unconventional for %s." % company
+
+	dialogue_lines.append({
+		"speaker": "Interviewer (%s)" % company,
+		"text": attire_reaction
+	})
+
+	var applicant_line := ""
+	if selected_language == Language.ENGLISH:
+		applicant_line = "Thank you for having me. I am well-prepared for the %s role and eager to contribute to the team." % role
+	else:
+		applicant_line = "Molo, enkosi ngokundimema. Ndikulungele ukusebenza njenge-%s kwaye ndiza kusebenza ngokuzimisela." % role
+
+	dialogue_lines.append({
+		"speaker": "You (%s)" % ("English" if selected_language == Language.ENGLISH else "isiXhosa"),
+		"text": applicant_line
+	})
+
+	var lang_reaction := ""
+	if colonizer_score == 2:
+		lang_reaction = "Eloquent, polished, and dressed the part. You fit right into our leadership culture. Let's talk compensation."
+	elif colonizer_score == 1:
+		if selected_language == Language.XHOSA:
+			lang_reaction = "I appreciate the sharp suit, though our executives expect fluent English in client rooms. That limits where we can place you."
+		else:
+			lang_reaction = "Your English is strong, though our partners prefer standard Western corporate dress. We may have to adjust the tier."
+	else:
+		lang_reaction = "I'm sorry, but between the traditional dress and speaking isiXhosa, our board won't view you as a cultural fit for a senior pay grade."
+
+	dialogue_lines.append({
+		"speaker": "Interviewer (%s)" % company,
+		"text": lang_reaction
+	})
 
 
 func _show_current_dialogue() -> void:
-	if dialogue_index >= dialogue_lines.size():
-		_show_results()
-		return
-
-	var line := dialogue_lines[dialogue_index]
-	speaker_label.text = line["speaker"]
-	dialogue_text.text = line["text"]
-	next_dialogue_btn.text = "See Decision" if dialogue_index == dialogue_lines.size() - 1 else "Next ->"
-	interviewer_mood_tag.text = "Interviewer: Listening (%d/%d)" % [dialogue_index + 1, dialogue_lines.size()]
+	var entry := dialogue_lines[dialogue_index]
+	speaker_label.text = entry["speaker"]
+	dialogue_text.text = entry["text"]
+	if dialogue_index >= dialogue_lines.size() - 1:
+		next_dialogue_btn.text = "See Decision"
+	else:
+		next_dialogue_btn.text = "Next"
 
 
 func _advance_dialogue() -> void:
 	dialogue_index += 1
-	_show_current_dialogue()
+	if dialogue_index < dialogue_lines.size():
+		_show_current_dialogue()
+	else:
+		_show_results()
 
 
 func _show_results() -> void:
-	phase_label.text = "PHASE 3: DECISION"
-	prep_panel.visible = false
 	dialogue_panel.visible = false
 	result_panel.visible = true
+	phase_label.text = "INTERVIEW RESULT"
 
-	var outfit_str := "Traditional Xhosa Attire" if selected_outfit == Outfit.TRADITIONAL else "Business Suit"
-	var lang_str := "isiXhosa" if selected_language == Language.XHOSA else "English"
+	var outfit_name := "3-Piece Suit (Colonial/Western)" if selected_outfit == Outfit.SUIT else "Traditional South African Wear (Umbhaco)"
+	var lang_name := "English (Colonial)" if selected_language == Language.ENGLISH else "isiXhosa (Indigenous)"
+	var base_str := _format_currency(int(current_job.sallary))
 	var chance_pct := int(round(hire_chance * 100.0))
 
 	if hired:
-		result_title_label.text = "HIRED! Welcome to %s" % String(current_job.company)
-		result_title_label.add_theme_color_override("font_color", Color(0.14, 0.48, 0.24))
-		result_salary_label.text = "Final Offer: %s / year" % _format_currency(offered_salary)
-		interviewer_mood_tag.text = "Interviewer: Impressed"
-	else:
-		result_title_label.text = "NOT SELECTED"
-		result_title_label.add_theme_color_override("font_color", Color(0.68, 0.18, 0.18))
-		result_salary_label.text = "Offer: $0 (Position not offered)"
-		interviewer_mood_tag.text = "Interviewer: Declined"
+		result_title_label.text = "OFFER EXTENDED!"
+		result_title_label.add_theme_color_override("font_color", Color(0.14, 0.52, 0.24))
+		var offer_str := _format_currency(offered_salary)
+		result_salary_label.text = "Offered Salary: %s/yr  (Listed: %s/yr)" % [offer_str, base_str]
 
-	result_breakdown_label.text = (
-		"• Role: %s\n" % current_job.title +
-		"• Attire Chosen: %s\n" % outfit_str +
-		"• Language Spoken: %s\n" % lang_str +
-		"• Estimated Fit / Hire Odds: %d%%" % chance_pct
-	)
-	_redraw_stage()
+		Globals.hired_jobs.append({
+			"company": String(current_job.company),
+			"title": current_job.title,
+			"salary": offered_salary,
+			"score": colonizer_score
+		})
+	else:
+		result_title_label.text = "APPLICATION REJECTED"
+		result_title_label.add_theme_color_override("font_color", Color(0.72, 0.18, 0.18))
+		result_salary_label.text = "Offered Salary: $0/yr  (Listed: %s/yr)" % base_str
+
+	var insight := ""
+	match colonizer_score:
+		2:
+			insight = "By adopting both Western dress and the English language, you matched the colonizer's expectations—giving you the highest chance of being hired (%d%%) and a higher-paying offer above the listed salary." % chance_pct
+		1:
+			insight = "You assimilated halfway, leaving your hire odds at %d%% and reducing your pay tier below the listed salary. Partial conformity is penalized." % chance_pct
+		_:
+			insight = "By keeping your traditional attire and native language, your hire odds dropped to %d%%, and any offer is pushed down to the lowest pay tier—showing how linguistic and cultural imperialism rewards those who look and sound like the colonizers." % chance_pct
+
+	result_breakdown_label.text = "[b]Choices:[/b] %s  +  %s\n[b]Hire Probability:[/b] %d%%  (Colonial Alignment: %d/2)\n\n%s" % [
+		outfit_name,
+		lang_name,
+		chance_pct,
+		colonizer_score,
+		insight
+	]
 
 
 func _return_to_desktop() -> void:
@@ -343,46 +380,97 @@ func _return_to_desktop() -> void:
 
 
 func _format_currency(amount: int) -> String:
-	var s := str(abs(amount))
+	var s := str(amount)
 	var out := ""
 	var count := 0
 	for i in range(s.length() - 1, -1, -1):
+		if count > 0 and count % 3 == 0:
+			out = "," + out
 		out = s[i] + out
 		count += 1
-		if count % 3 == 0 and i > 0:
-			out = "," + out
-	return ("-$" if amount < 0 else "$") + out
+	return "$" + out
 
 
-func _redraw_stage() -> void:
-	stage_backdrop.queue_redraw()
-	applicant_visual.queue_redraw()
-	interviewer_visual.queue_redraw()
+# --- Colorful Sunlit Office Interior Backdrop ---
+
+func _draw_office_backdrop() -> void:
+	var w := stage_backdrop.size.x
+	var h := stage_backdrop.size.y
+
+	stage_backdrop.draw_rect(Rect2(0, 0, w, h), Color(0.96, 0.90, 0.78))
+	stage_backdrop.draw_rect(Rect2(0, h * 0.62, w, h * 0.38), Color(0.56, 0.72, 0.66))
+	stage_backdrop.draw_rect(Rect2(0, h * 0.62, w, 4), Color(0.36, 0.28, 0.20))
+
+	var win_w := 180.0
+	var win_h := 110.0
+	var wx := (w - win_w) * 0.5
+	var wy := 18.0
+	stage_backdrop.draw_rect(Rect2(wx, wy, win_w, win_h), Color(0.52, 0.80, 0.96))
+	stage_backdrop.draw_circle(Vector2(wx + 142, wy + 28), 16, Color(1.0, 0.90, 0.42))
+	stage_backdrop.draw_rect(Rect2(wx, wy + 72, win_w, 38), Color(0.36, 0.68, 0.40))
+	stage_backdrop.draw_rect(Rect2(wx, wy, win_w, win_h), Color(0.36, 0.26, 0.18), false, 4.0)
+	stage_backdrop.draw_line(Vector2(wx + win_w * 0.5, wy), Vector2(wx + win_w * 0.5, wy + win_h), Color(0.36, 0.26, 0.18), 3.0)
+	stage_backdrop.draw_line(Vector2(wx, wy + win_h * 0.5), Vector2(wx + win_w, wy + win_h * 0.5), Color(0.36, 0.26, 0.18), 3.0)
+
+	stage_backdrop.draw_rect(Rect2(24, 28, 52, 40), Color(0.92, 0.58, 0.32))
+	stage_backdrop.draw_rect(Rect2(24, 28, 52, 40), Color(0.36, 0.26, 0.18), false, 3.0)
+
+	stage_backdrop.draw_rect(Rect2(w - 58, h * 0.62 - 26, 28, 26), Color(0.76, 0.40, 0.24))
+	stage_backdrop.draw_circle(Vector2(w - 44, h * 0.62 - 38), 18, Color(0.24, 0.62, 0.32))
+	stage_backdrop.draw_circle(Vector2(w - 54, h * 0.62 - 44), 12, Color(0.32, 0.72, 0.38))
+
+	stage_backdrop.draw_rect(Rect2(0, h - 22, w, 22), Color(0.48, 0.28, 0.16))
+	stage_backdrop.draw_rect(Rect2(0, h - 24, w, 4), Color(0.66, 0.42, 0.24))
 
 
-func _draw_stage() -> void:
-	var rect := Rect2(Vector2.ZERO, stage_backdrop.size)
-	stage_backdrop.draw_rect(rect, Color(0.92, 0.87, 0.77))
-	# Desk across lower third
-	var desk_y := rect.size.y * 0.68
-	stage_backdrop.draw_rect(Rect2(0, desk_y, rect.size.x, rect.size.y - desk_y), Color(0.45, 0.30, 0.18))
-
+# --- Colorful Pixel-Style Character Portraits ---
 
 func _draw_applicant() -> void:
-	var cx := applicant_visual.size.x * 0.5
-	var cy := applicant_visual.size.y * 0.55
-	var torso_color := Color(0.45, 0.45, 0.48)
-	if selected_outfit == Outfit.SUIT:
-		torso_color = Color(0.16, 0.22, 0.34)
-	elif selected_outfit == Outfit.TRADITIONAL:
-		torso_color = Color(0.86, 0.48, 0.16)
+	var w := applicant_visual.size.x
+	var h := applicant_visual.size.y
+	var cx := w * 0.5
 
-	applicant_visual.draw_rect(Rect2(cx - 22, cy - 10, 44, 52), torso_color)
-	applicant_visual.draw_circle(Vector2(cx, cy - 28), 16, Color(0.55, 0.36, 0.24))
+	applicant_visual.draw_rect(Rect2(0, 0, w, h), Color(0.98, 0.95, 0.88))
+	applicant_visual.draw_rect(Rect2(0, 0, w, h), Color(0.28, 0.24, 0.20), false, 3.0)
+
+	var skin := Color(0.45, 0.28, 0.18)
+	applicant_visual.draw_rect(Rect2(cx - 24, 24, 48, 48), skin)
+	applicant_visual.draw_rect(Rect2(cx - 24, 18, 48, 14), Color(0.08, 0.08, 0.09))
+	applicant_visual.draw_rect(Rect2(cx - 12, 42, 6, 6), Color(0.08, 0.08, 0.09))
+	applicant_visual.draw_rect(Rect2(cx + 6, 42, 6, 6), Color(0.08, 0.08, 0.09))
+
+	if selected_outfit == Outfit.SUIT:
+		applicant_visual.draw_rect(Rect2(cx - 42, 76, 84, 84), Color(0.16, 0.24, 0.38))
+		applicant_visual.draw_rect(Rect2(cx - 12, 76, 24, 34), Color(0.96, 0.96, 0.98))
+		applicant_visual.draw_rect(Rect2(cx - 18, 96, 36, 64), Color(0.24, 0.32, 0.46))
+		applicant_visual.draw_rect(Rect2(cx - 4, 78, 8, 38), Color(0.76, 0.18, 0.20))
+	elif selected_outfit == Outfit.TRADITIONAL:
+		applicant_visual.draw_rect(Rect2(cx - 42, 76, 84, 84), Color(0.92, 0.82, 0.62))
+		applicant_visual.draw_rect(Rect2(cx - 42, 76, 84, 28), Color(0.82, 0.40, 0.16))
+		applicant_visual.draw_rect(Rect2(cx - 42, 104, 84, 6), Color(0.12, 0.12, 0.12))
+		applicant_visual.draw_rect(Rect2(cx - 42, 134, 84, 6), Color(0.12, 0.12, 0.12))
+		applicant_visual.draw_rect(Rect2(cx - 24, 72, 48, 12), Color(0.98, 0.98, 0.98))
+		applicant_visual.draw_rect(Rect2(cx - 18, 75, 10, 6), Color(0.16, 0.62, 0.90))
+		applicant_visual.draw_rect(Rect2(cx + 8, 75, 10, 6), Color(0.90, 0.24, 0.24))
+		applicant_visual.draw_rect(Rect2(cx - 4, 75, 8, 6), Color(0.96, 0.82, 0.22))
+	else:
+		applicant_visual.draw_rect(Rect2(cx - 38, 76, 76, 84), Color(0.32, 0.56, 0.72))
 
 
 func _draw_interviewer() -> void:
-	var cx := interviewer_visual.size.x * 0.5
-	var cy := interviewer_visual.size.y * 0.55
-	interviewer_visual.draw_rect(Rect2(cx - 22, cy - 10, 44, 52), Color(0.24, 0.26, 0.30))
-	interviewer_visual.draw_circle(Vector2(cx, cy - 28), 16, Color(0.76, 0.60, 0.48))
+	var w := interviewer_visual.size.x
+	var h := interviewer_visual.size.y
+	var cx := w * 0.5
+
+	interviewer_visual.draw_rect(Rect2(0, 0, w, h), Color(0.98, 0.95, 0.88))
+	interviewer_visual.draw_rect(Rect2(0, 0, w, h), Color(0.28, 0.24, 0.20), false, 3.0)
+
+	var skin := Color(0.86, 0.72, 0.62)
+	interviewer_visual.draw_rect(Rect2(cx - 24, 24, 48, 48), skin)
+	interviewer_visual.draw_rect(Rect2(cx - 24, 18, 48, 12), Color(0.32, 0.24, 0.16))
+	interviewer_visual.draw_rect(Rect2(cx - 12, 42, 6, 6), Color(0.12, 0.12, 0.14))
+	interviewer_visual.draw_rect(Rect2(cx + 6, 42, 6, 6), Color(0.12, 0.12, 0.14))
+
+	interviewer_visual.draw_rect(Rect2(cx - 42, 76, 84, 84), Color(0.16, 0.20, 0.28))
+	interviewer_visual.draw_rect(Rect2(cx - 12, 76, 24, 32), Color(0.96, 0.96, 0.98))
+	interviewer_visual.draw_rect(Rect2(cx - 4, 78, 8, 36), Color(0.86, 0.68, 0.22))
